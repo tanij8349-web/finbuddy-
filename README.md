@@ -1,4 +1,4 @@
-# FinLearn
+# FinBuddy
 
 A Duolingo-style web app that teaches teenagers the finance and economics basics school skips. Short lessons, quick questions, XP and daily streaks.
 
