@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinBuddy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;color:#f6f3ff;background:radial-gradient(circle at 15% 0,#4a2a9e 0,transparent 45%),radial-gradient(circle at 95% 35%,#0f6b7a 0,transparent 40%),#150f33;background-attachment:fixed}
+main{max-width:460px;margin:0 auto;padding:14px 16px 60px}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chip{background:rgba(255,255,255,.12);border:0;color:inherit;font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer}
+.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:14px}
+.hero{display:flex;align-items:center;gap:12px}.hero>div:nth-child(2){flex:1}
+.m{width:64px;height:64px;flex:none;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
+.xb,.pb{height:12px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;margin:6px 0}
+.xb i,.pb i{display:block;height:100%;background:linear-gradient(90deg,#3ef0b5,#5aa9ff);border-radius:9px;transition:width .4s}
+.pb{flex:1}
+.ring{text-align:center;width:58px}.ring svg{width:58px}.ring circle{fill:none;stroke-width:6}
+.r0{stroke:rgba(255,255,255,.15)}.r1{stroke:#ffc83d;stroke-linecap:round}.ring small{font-size:11px}
+.say{margin:12px 0 0;font-weight:700}
+.w{margin-top:26px}
+.w h2{margin:0 0 14px;padding:10px 16px;border-radius:16px;background:var(--c);color:#150f33;font-size:18px}
+.nd{display:block;width:76px;height:76px;border-radius:50%;border:0;margin-bottom:36px;background:var(--c);color:#150f33;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.35);position:relative}
+.nd small{position:absolute;top:84px;left:50%;transform:translateX(-50%);color:#f6f3ff;font-size:12px;white-space:nowrap}
+.nd:disabled{background:#3a3066;color:#8d83bd;cursor:not-allowed}
+.nd.cur{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 0 12px rgba(255,255,255,.2)}}
+.nd:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.qa{padding-bottom:170px}.qa h2{font-size:24px;margin:8px 0 20px}.hint{opacity:.7;font-weight:700;margin:0}
+.op{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:inherit;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:15px;margin:10px 0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.op:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.op.ok{background:#14a06e;border-color:#3ef0b5}.op.bad{background:#b3274f;border-color:#ff5d8f}
+.op.sel{border-color:#ffc83d;background:rgba(255,200,61,.25)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt .op{margin:0 0 10px;font-size:14px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:460px;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-radius:22px 22px 0 0;animation:up .3s}
+@keyframes up{from{transform:translateY(100%)}}
+.fb.g{background:#0e6b4b}.fb.b{background:#7d1c3b}
+.fb .m{width:48px;height:48px}.fb div{flex:1;min-width:150px}.fb p{margin:2px 0 0;font-size:14px}
+.go{width:100%;font:inherit;font-weight:900;font-size:17px;padding:14px;border:0;border-radius:16px;background:#ffc83d;color:#3b2a00;cursor:pointer;box-shadow:0 5px 0 #c98600;margin-top:6px}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #c98600}
+.end{text-align:center;padding-top:20px}.end .m{width:120px;height:120px}
+.stars{font-size:44px;color:#ffc83d;letter-spacing:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stats b{display:block;font-size:22px}
+.lvl{background:linear-gradient(90deg,#ff5d8f,#ffc83d);color:#2a1100;font-weight:900;border-radius:14px;padding:12px;margin-bottom:16px}
+.cf{position:fixed;top:-14px;width:9px;height:14px;z-index:9;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.lc{text-align:center;padding:26px 20px;margin-top:18px}.lc .em{font-size:64px;animation:bob 2.2s ease-in-out infinite}.lc h2{margin:8px 0 10px;font-size:24px}.lc p{font-size:18px;line-height:1.5;margin:0}
+.pen{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:700;opacity:.9}
+.lv{border-left:8px solid var(--c)}.lv small{display:block;opacity:.75;font-weight:600;margin-top:4px}.w h2 small{display:block;font-size:12px;font-weight:700;opacity:.75}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:8px 0 4px;padding-bottom:4px}.tab{white-space:nowrap}.tab.on{background:#ffc83d;color:#3b2a00}.go:disabled{opacity:.4}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+// Questions: ["text",[options],correctIndex,"why"]  or  ["m",[[term,definition],...]]
+const W=[
+{n:"Banking Bay",e:"🏦",c:"#3ef0b5",L:[
+{n:"Accounts",q:[["Which account is built for everyday spending?",["Checking / current","Fixed deposit","Mortgage"],0,"Current accounts are made for frequent deposits and withdrawals."],["Why does a bank pay you interest on savings?",["It lends your money out and earns more","It's a gift","The law makes it"],0,"Banks lend deposits at a higher rate than they pay you."],["m",[["Deposit","Money you put in"],["Withdrawal","Money you take out"],["Balance","What's in the account now"]]]]},
+{n:"Interest",q:[["Save 1000 at 5% simple interest. After one year you earn...",["50","5","500"],0,"5% of 1000 is 50."],["Compound interest means...",["Interest earns interest","Interest is taxed","Interest stops yearly"],0,"Each round's interest joins the base, so growth speeds up."],["APR stands for...",["Annual Percentage Rate","Automatic Payment Receipt","Account Profit Ratio"],0,"APR is the yearly cost of borrowing."]]},
+{n:"Loans & credit",q:[["EMI is...",["A fixed monthly loan payment","A bank fee","A tax"],0,"Equated Monthly Instalment: part principal, part interest."],["A credit score reflects...",["How reliably you repay","How much you earn","Your age"],0,"Lenders use it to judge repayment risk."],["m",[["Principal","Amount you borrowed"],["Collateral","Asset pledged for a loan"],["Default","Failing to repay"]]]]}]},
+{n:"Money Mountain",e:"⛰️",c:"#ffc83d",L:[
+{n:"Stocks",q:[["Owning a stock means you own...",["A small piece of a company","A loan to the company","A bank account"],0,"Shares are slices of ownership."],["A dividend is...",["A share of profits paid to owners","A stock price drop","A broker fee"],0,"Some companies pay profits out to shareholders."],["m",[["Bull market","Prices rising"],["Bear market","Prices falling"],["Broker","Buys and sells for you"]]]]},
+{n:"Risk",q:[["Higher potential return usually means...",["Higher risk","Lower risk","No risk"],0,"Risk and reward travel together."],["Diversification means...",["Spreading money across many investments","Buying one hot stock","Keeping only cash"],0,"Don't put all your eggs in one basket."],["An index fund...",["Tracks a whole basket of companies","Picks one stock","Guarantees profit"],0,"Index funds hold many companies at once, cheaply."]]},
+{n:"Wealth",q:[["Why start investing early?",["Compounding has more time to work","Markets always rise","Fees vanish"],0,"Time is the biggest ingredient in compounding."],["An emergency fund should be...",["Easy to reach and safe","In a risky stock","Locked for 10 years"],0,"You need it fast, and it must still be there."],["m",[["Asset","Something valuable you own"],["Liability","Something you owe"],["Net worth","Assets minus liabilities"]]]]}]},
+{n:"Econ Island",e:"🏝️",c:"#5aa9ff",L:[
+{n:"Inflation",q:[["Inflation is...",["Prices rising over time","Prices falling","A bank fee"],0,"Your money buys less than before."],["Inflation 6%, savings earn 4%. Your buying power...",["Shrinks","Grows","Stays the same"],0,"Real return is about 4 − 6 = −2%."],["Deflation is...",["Falling prices","Rising prices","A tax cut"],0,"Sounds good, but it can slow the economy."]]},
+{n:"Supply & demand",q:[["Demand rises, supply stays the same. Price usually...",["Goes up","Goes down","Stays put"],0,"More buyers chasing the same goods pushes prices up."],["Something scarce and in demand is usually...",["Expensive","Cheap","Free"],0,"Scarcity plus demand raises price."],["m",[["Supply","How much is available"],["Demand","How much people want it"],["Market","Where buyers meet sellers"]]]]},
+{n:"GDP & jobs",q:[["GDP measures...",["Value of goods and services made","A country's debt","Population"],0,"It's the size of an economy's output."],["A recession is...",["A period of shrinking economy","Fast growth","Rising prices only"],0,"Often defined as two quarters of falling GDP."],["m",[["Unemployment","Wanting a job but not finding one"],["Tax","Money paid to the government"],["Deficit","Spending more than you earn"]]]]}]},
+{n:"World Watch",e:"🌍",c:"#ff5d8f",L:[
+{n:"Central banks",q:[["A central bank (like the RBI or the Fed) mainly...",["Manages interest rates and money supply","Runs your savings account","Sets stock prices"],0,"It steers inflation and growth."],["Raising interest rates usually...",["Cools inflation","Boosts prices","Cancels loans"],0,"Borrowing gets costlier, so spending slows."],["Repo rate is...",["The rate banks borrow at from the central bank","Your savings rate","A tax"],0,"It's a key policy rate."]]},
+{n:"Currency & trade",q:[["An exchange rate is...",["Price of one currency in another","A bank fee","A tax"],0,"It's what 1 unit of a currency costs in another."],["A weaker currency makes imports...",["More expensive","Cheaper","Free"],0,"You need more local money per foreign unit."],["m",[["Export","Sold abroad"],["Import","Bought from abroad"],["Tariff","Tax on imports"]]]]},
+{n:"Global groups",q:[["The IMF mainly...",["Lends to countries in financial trouble","Prints world money","Runs stock markets"],0,"The International Monetary Fund backs global financial stability."],["OPEC is a group of...",["Oil-producing countries","Banks","Tech firms"],0,"Their output choices affect oil prices."],["m",[["G20","Forum of big economies"],["WTO","Sets trade rules"],["UN","Global diplomacy body"]]]]}]}
+];
+// Lesson cards, same order as the map: [emoji, title, text]
+const N=[
+[["🛒","Your spending account","A checking (current) account is your everyday wallet. Money comes in and goes out all day. It's built for frequent deposits (money you put in) and withdrawals (money you take out)."],["🐖","Your saving account","A savings account is a piggy bank that grows. The bank pays you interest because it lends your money to others at a higher rate and keeps the difference."],["⚖️","Know your balance","Your balance is what's in the account right now. Deposits push it up, withdrawals push it down. Check it often so there are no surprises."]],
+[["🌱","Interest is rent on money","Interest is the price of using money. Simple interest: save 1000 at 5% and you earn 5% of 1000, which is 50 a year."],["❄️","The snowball","Compound interest means interest earns interest. In year 2 you earn on 1050, not 1000. Like a snowball rolling downhill, it grows faster and faster."],["🏷️","APR is the price tag","APR (Annual Percentage Rate) is the yearly cost of borrowing. Compare APRs before you borrow: lower is cheaper."]],
+[["📅","EMI: slice it up","You repay a loan in equal monthly chunks called EMIs (Equated Monthly Instalments). Each one covers part of the principal (the amount you borrowed) plus interest."],["🏠","Collateral and default","Big loans often need collateral, an asset like a house that the bank can take if you stop paying. Failing to repay is called a default."],["🎮","Your credit score","It's your borrowing reputation. It reflects how reliably you repay. Pay on time and lenders trust you. Miss payments and it drops."]],
+[["🍕","Slices of a company","A stock (share) is a small piece of a company. Own a slice and you own part of its success."],["💰","How you earn","Two ways: the price rises and you sell higher, or the company pays a dividend, which is a share of its profits paid to owners."],["🐂","Bulls, bears, brokers","Bull market: prices rising. Bear market: prices falling. A broker is the middleman who buys and sells stocks for you."]],
+[["🎢","Risk and reward","Higher potential return usually means higher risk. Safe options pay little. Wild ones can pay a lot or lose a lot."],["🥚","Eggs and baskets","Diversification means spreading your money across many investments so one flop doesn't sink you. Don't put all your eggs in one basket."],["🧺","Index funds","An index fund holds a whole basket of companies at once and tracks the market. It's cheap and instantly spread out, though profit is never guaranteed."]],
+[["⏳","Time is the magic","Start early and compounding has more time to work. Small amounts started young can beat big amounts started late."],["🚨","Emergency fund","Keep some money easy to reach and safe, like in savings, for surprises. It has to be there fast when you need it."],["📊","Net worth","Assets are valuable things you own. Liabilities are what you owe. Net worth is assets minus liabilities, and your goal is to grow it."]],
+[["🍫","Prices creep up","Inflation means prices rise over time. If a snack cost 10 last year and costs 11 now, your money buys less than before."],["🕳️","The leaky savings","If inflation is 6% and your savings earn 4%, your buying power shrinks by about 2% (4 minus 6). Real return is interest minus inflation."],["🔽","Deflation","Deflation is falling prices. It sounds great, but people delay buying, businesses earn less, and the economy can slow down."]],
+[["🧃","Supply and demand","Supply is how much is available. Demand is how much people want it. A market is where buyers meet sellers."],["📈","Prices move","If demand rises while supply stays the same, the price usually goes up. More buyers are chasing the same goods."],["💎","Scarcity","Scarce things people really want are expensive, like limited sneakers or concert tickets. Plenty of something nobody wants is cheap."]],
+[["🏭","The economy's scoreboard","GDP is the total value of goods and services a country makes. Bigger GDP means a bigger economy."],["📉","Recession","A recession is a period when the economy shrinks, often defined as two quarters of falling GDP. Businesses earn less and hiring slows."],["🧑‍💼","Jobs, taxes, deficits","Unemployment is wanting a job but not finding one. Tax is money paid to the government. A deficit is spending more than you earn."]],
+[["🎛️","The money thermostat","A central bank (like the RBI or the Fed) manages interest rates and the money supply. It steers inflation and growth."],["🧊","Rates up, prices cool","Raising interest rates makes borrowing costlier, so people spend less and inflation cools down."],["🔑","Repo rate","The repo rate is the rate at which banks borrow from the central bank. It's a key policy rate, and loan rates tend to follow it."]],
+[["💱","Exchange rates","An exchange rate is the price of one currency in another. It changes every day."],["📦","Imports and exports","Export: sold abroad. Import: bought from abroad. A tariff is a tax on imports."],["🪙","Weak currency","A weaker currency makes imports more expensive, because you need more local money for each foreign unit."]],
+[["🏛️","The IMF","The International Monetary Fund lends to countries in financial trouble and backs global financial stability."],["🛢️","OPEC","OPEC is a group of oil-producing countries. How much oil they decide to pump can move oil prices worldwide."],["🌐","The big tables","G20: forum of big economies. WTO: sets trade rules. UN: global diplomacy body."]]
+];
+const FL=W.flatMap(w=>w.L);
+FL.push({n:"Bonds & yields",q:[["A bond is best described as...",["A loan you give to a borrower","A slice of company ownership","A savings account"],0,"You lend money and get interest plus your money back."],["Market interest rates rise. Existing bond prices usually...",["Fall","Rise","Stay fixed"],0,"Older bonds pay less than new ones, so buyers pay less for them."],["m",[["Coupon","Regular interest a bond pays"],["Face value","Amount repaid at maturity"],["Yield","Return you earn on a bond"]]]]},
+{n:"Valuation",q:[["Which tells you a company's total market value?",["Market cap","Dividend","Coupon"],0,"Market cap is share price times number of shares."],["The P/E ratio is...",["Share price divided by earnings per share","Profit minus expenses","Price plus equity"],0,"It shows how much you pay for each unit of yearly profit."],["A stock has a P/E of 40 while rivals sit near 15. This most likely means...",["Investors expect strong growth, or it's pricey","It's definitely a bargain","It pays no tax"],0,"A high P/E means high expectations, or a high price."]]});
+N.push([["📜","Bonds are IOUs","A bond is a loan you give to a government or company. It pays you regular interest (the coupon) and returns your money (the face value) on a set date called maturity."],["🎚️","The price and yield see-saw","Yield is the return you earn on a bond. When market interest rates rise, older bonds that pay less become less attractive, so their prices fall."],["🛡️","Safe, not risk-free","Government bonds are seen as safer than company bonds, so they pay less. Inflation and rising rates can still hurt bond holders."]],
+[["🏷️","Price is not value","A share price alone doesn't say if a stock is expensive. A 500 stock can be cheaper than a 50 one, depending on what the company earns."],["🔢","The P/E ratio","P/E is share price divided by earnings per share. A P/E of 20 means you pay 20 for each 1 of yearly profit. A high P/E means investors expect growth, or the stock is pricey."],["🏢","Market cap","Market cap is share price times the number of shares. It shows what the whole company is worth on the market, so compare companies by it, not by share price."]]);
+FL.push(
+{n:"Insurance",q:[["What is a premium?",["What you pay to keep the insurance","What the insurer pays you","A penalty for claiming"],0,"The premium is your regular payment for cover."],["A claim is...",["Your request for the insurer to pay","The policy price","A government tax"],0,"You make a claim when something covered happens."],["m",[["Deductible","The part you pay first"],["Coverage","What is protected, up to a limit"],["Exclusion","Something the policy won't cover"]]]]},
+{n:"Visiting a bank",q:[["KYC stands for...",["Know Your Customer","Keep Your Cash","Key Your Code"],0,"Banks use it to confirm who you are."],["Someone calls and asks for your OTP, saying they're from your bank. You should...",["Refuse and hang up","Share it quickly","Share half of it"],0,"Real banks never ask for your OTP or PIN."],["Before opening an account you should ask about...",["Minimum balance and fees","Only the logo","Nothing, they're all the same"],0,"Fees and minimum balances can quietly eat your money."]]},
+{n:"Reading a contract",q:[["Where would you look for how to cancel a contract?",["The termination clause","The title page","The logo"],0,"Termination terms explain how and when you can leave."],["A penalty clause says...",["What you owe if you break the contract","How to get a discount","Who wrote it"],0,"Penalties are the cost of breaking the terms."],["Someone says 'sign now, no time to read'. You should...",["Slow down and read it","Sign quickly","Sign and read later"],0,"Pressure to rush is a warning sign."]]},
+{n:"Renting a home",q:[["A security deposit is...",["Money held for damage or unpaid rent","A monthly fee","A tax"],0,"It's usually returned when you leave if all is fine."],["Why photograph the home before moving in?",["Proof of its condition, so you aren't blamed for old damage","To post online","For the landlord's album"],0,"Photos protect your deposit."],["m",[["Lease","Agreement to rent for a set time"],["Notice period","How early you must say you're leaving"],["Landlord","The person who owns the rental"]]]]},
+{n:"Taxes",q:[["Income tax is charged on...",["What you earn","What you buy","Your age"],0,"It's a share of your income."],["Sales tax, VAT and GST are examples of...",["Indirect taxes added to prices","Income taxes","Fines"],0,"You pay them when you buy things."],["A tax return is...",["A yearly report of your income to the tax office","A refund coupon","A bank loan"],0,"You file it to report income and settle what you owe."]]},
+{n:"Visas",q:[["A visa is...",["Permission to enter, stay, study or work in a country","A kind of passport","A bank card"],0,"The visa sets what you may do there."],["Where should you apply for a visa?",["Official government website or embassy","Any site with a good offer","A stranger on social media"],0,"Official sources keep you safe from scams."],["An agent promises guaranteed visa approval. This is...",["A red flag","Totally normal","Official policy"],0,"Nobody can guarantee a visa."]]},
+{n:"UPI payments",cn:"in",q:[["UPI lets you...",["Send money between bank accounts instantly by phone","Print rupees","Buy shares only"],0,"It's an instant payment system."],["When do you enter your UPI PIN?",["Only when you send money","When receiving money","When someone asks nicely"],0,"Receiving money never needs your PIN."],["A stranger asks you to enter your PIN to receive money. This is...",["A scam","Normal","A bank rule"],0,"Never enter your PIN for incoming money."]]},
+{n:"Taxes in India",cn:"in",q:[["PAN is...",["A tax ID number","A bank loan","A type of passport"],0,"It's issued by the Income Tax Department."],["TDS means tax is...",["Cut by the payer before paying you","Paid only at year end","Waived for students"],0,"It's deducted at source and sent to the government."],["m",[["GST","Indirect tax on goods and services"],["ITR","Yearly income tax return"],["PAN","Tax ID number"]]]]});
+N.push(
+[["🛟","Insurance in one line","Insurance is a deal: you pay a small fixed amount (the premium), and if something costly happens, the insurer pays. Many people pool their risk, so nobody carries a huge bill alone."],["📄","Words on the policy","Premium: what you pay. Coverage: what is protected, and up to how much. Deductible (or excess): the part you pay first. Claim: your request for the insurer to pay."],["🔍","Read the exclusions","Every policy lists things it will not cover, called exclusions. Common types are health, motor (vehicle), life and travel. Check what's excluded before you buy."]],
+[["🪪","Bring proof","To open an account, banks must verify who you are (KYC, Know Your Customer). Expect to show ID proof, address proof and a photo. Rules vary by country, so check what your bank asks for."],["💳","Ask about fees","Before you sign, ask about the minimum balance, monthly fees, and charges for transfers or ATM use. A free-looking account can still cost you."],["🔒","Guard your secrets","Never share your PIN, password or one-time password (OTP) with anyone, even someone who says they're from the bank. Real banks never ask for them."]],
+[["🤝","What a contract is","A contract is a written agreement that both sides can be held to. It names the parties, what each will do, the price and how long it lasts."],["🔎","Check the key parts","Look for payment amounts and dates, the duration, how to cancel (the termination clause), and penalties for breaking it. Fine print often hides renewals and fees."],["✋","Don't rush to sign","Read everything, ask about anything unclear, and get a copy once signed. If someone pressures you to sign right now, that's a warning sign."]],
+[["🔑","The rental agreement","When you rent, you sign a lease (a rental agreement) with the landlord. It sets the rent, how long you can stay and the rules of the home."],["💵","Deposit and notice","A security deposit is money you hand over as a safety net for damage or unpaid rent, usually returned when you leave. The notice period is how early you must tell the landlord you're leaving."],["📸","Protect yourself","Take dated photos of every room before you move in, keep rent receipts, and get everything agreed in writing."]],
+[["🧾","Why taxes exist","Taxes are money you pay to the government. They fund things like roads, schools, hospitals and the police."],["💼","Two main kinds","Income tax is taken from what you earn. Indirect taxes (like sales tax, VAT or GST) are added to the price of what you buy. Rates and rules differ in every country."],["📅","Filing and withholding","Employers often withhold tax from your pay and send it to the government. You usually file a tax return once a year to report income and settle what's left."]],
+[["🛂","What a visa is","A visa is permission from a country to enter, stay, study or work there. A passport proves who you are. A visa says what you're allowed to do."],["📚","Types and paperwork","Common types are tourist, student and work visas. Expect to show a passport, proof of your purpose (like an admission letter or job offer), proof you can pay your way, and a fee."],["⚠️","Use official sources","Apply through the country's official government website or embassy. Be wary of agents who promise guaranteed approval, since nobody can promise that."]],
+[["📱","Money by phone","UPI (Unified Payments Interface) lets you send money from one bank account to another instantly using your phone. It's run by NPCI and works through many apps."],["🆔","UPI ID and PIN","You pay using a UPI ID (like name@bank) or a QR code. Your UPI PIN approves payments you send. You never enter your PIN to receive money."],["🚩","Stay scam-safe","If someone asks you to enter your PIN to receive money, it's a scam. Don't scan QR codes or click links from strangers either."]],
+[["🪪","PAN: your tax ID","A PAN (Permanent Account Number) is a 10-character ID issued by the Income Tax Department. You need it to file taxes and for many bank and investment tasks."],["✂️","TDS: tax at the source","TDS (Tax Deducted at Source) means the payer cuts the tax before paying you, like an employer from your salary, and sends it to the government. It's adjusted when you file."],["🧾","GST and ITR","GST (Goods and Services Tax) is an indirect tax on goods and services, introduced across India in 2017. An ITR is your Income Tax Return, filed each year to report income and claim any refund."]]);
+const CATS=[["fin","💰","Real-world finance","How money works"],["aff","🌍","Real-world affairs","What's happening in the world"],["inv","💡","Real-world inventions","Tech and science shaping life"],["pol","🏛️","Politics & government","How governments and laws work"],["life","🧰","Life skills","Insurance, banks, taxes, visas, contracts"]];
+const CL={fin:[[0,1,6,20],[2,7,3],[4,5,10],[9,12,13,8,11]],life:[[14,15],[16,17,21],[18,19],[]],aff:[[],[],[],[]],inv:[[],[],[],[]],pol:[[],[],[],[]]};
+const COUNTRIES=[["global","🌐 Global (whole world)"],["in","🇮🇳 India"]];
+const vis=id=>!FL[id].cn||FL[id].cn==S.cn;
+const LV=[
+{n:"Starter",e:"🌱",c:"#3ef0b5",d:"I'm brand new to this",ids:[0,1,6]},
+{n:"Explorer",e:"🧭",c:"#5aa9ff",d:"I know a little",ids:[2,7,3]},
+{n:"Builder",e:"🛠️",c:"#ffc83d",d:"I know quite a lot and want to improve",ids:[4,5,10]},
+{n:"Pro",e:"🚀",c:"#ff5d8f",d:"Advanced: challenge me",ids:[9,12,13,8,11]}];
+const SUM=[["🌱","Starter recap","Checking accounts are for spending. Savings accounts pay interest because banks lend your money out. Compound interest earns interest on interest, so time is powerful. Inflation is prices rising over time, so your savings need to beat it."],
+["🧭","Explorer recap","Loans are repaid in EMIs made of principal plus interest. Collateral backs big loans, and a good credit score shows you repay reliably. Prices move with supply and demand. Stocks are slices of companies that pay you through price gains or dividends."],
+["🛠️","Builder recap","Higher returns come with higher risk, so diversify, for example with index funds. Start early, keep an emergency fund and grow your net worth (assets minus liabilities). A weaker currency makes imports pricier, and tariffs tax imports."]];
+const K="finbuddy-v4",$=document.getElementById("app");
+let S={xp:0,coins:0,streak:0,last:"",done:{},gd:"",gx:0,mute:false,start:null,cn:null,cats:[],cat:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const T=()=>new Date().toLocaleDateString("en-CA"),Y=()=>new Date(Date.now()-864e5).toLocaleDateString("en-CA");
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+function bump(){const t=T();if(S.last!==t){S.streak=S.last===Y()?S.streak+1:1;S.last=t}}
+function m(mood){const mo={happy:"M36 62 Q50 78 64 62",sad:"M38 72 Q50 60 62 72",hi:"M40 66 Q50 72 60 66"}[mood]||"M40 66 Q50 72 60 66";
+return `<svg class="m" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ffb800"/></radialGradient></defs><circle cx="50" cy="52" r="42" fill="url(#g)" stroke="#c98600" stroke-width="5"/><circle cx="50" cy="52" r="33" fill="none" stroke="#ffd45e" stroke-width="3" opacity=".7"/><ellipse cx="38" cy="46" rx="5" ry="${mood=="sad"?4:7}" fill="#3b2a00"/><ellipse cx="62" cy="46" rx="5" ry="${mood=="sad"?4:7}" fill="#3b2a00"/><circle cx="30" cy="60" r="5" fill="#ff8aa8" opacity=".6"/><circle cx="70" cy="60" r="5" fill="#ff8aa8" opacity=".6"/><path d="${mo}" fill="none" stroke="#3b2a00" stroke-width="4" stroke-linecap="round"/></svg>`}
+let ac;function snd(t){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const q=[[180],[660,880],[523,659,784,1047]][t];q.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.1;o.frequency.value=f;o.type=t?"triangle":"sawtooth";g.gain.setValueAtTime(.07,s);g.gain.exponentialRampToValueAtTime(.001,s+.15);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.16)})}catch(e){}}
+function confetti(){for(let i=0;i<60;i++){const d=document.createElement("div");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${["#3ef0b5","#ffc83d","#ff5d8f","#5aa9ff"][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(d);setTimeout(()=>d.remove(),3000)}}
+function tg(){S.mute=!S.mute;save();home()}
+function setCat(k){S.cat=k;save();home()}
+function pickCountry(){
+ $.innerHTML=`<div class="end">${m("hi")}<h1>Which country are you in?</h1><p class="hint">India has its own local lessons. Global shows the universal ones. More countries are coming later.</p></div>`+COUNTRIES.map(([k,n])=>`<button class="op" data-k="${k}">${n}</button>`).join("");
+ $.querySelectorAll(".op").forEach(b=>b.onclick=()=>{S.cn=b.dataset.k;save();home()})}
+function pickCats(){const sel=new Set(S.cats);
+ const draw=()=>{$.innerHTML=`<div class="end">${m("hi")}<h1>What do you want to learn?</h1><p class="hint">Pick as many as you like. You can change this any time.</p></div>`+CATS.map(c=>`<button class="op lv ${sel.has(c[0])?"ok":""}" style="--c:#3ef0b5" data-k="${c[0]}"><b>${c[1]} ${c[2]}</b><small>${c[3]}</small></button>`).join("")+`<button class="go" id="gc" ${sel.size?"":"disabled"}>Continue</button>`;
+ $.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);draw()});
+ $.querySelector("#gc").onclick=()=>{S.cats=CATS.map(c=>c[0]).filter(k=>sel.has(k));S.cat=S.cats[0];save();home()}};draw()}
+function settings(){const cn=COUNTRIES.find(c=>c[0]==S.cn)[1];
+ $.innerHTML=`<div class="top"><button class="chip" id="x" aria-label="Back">✕</button><b>Settings</b><span></span></div><button class="op" id="a">🌍 Country: ${cn}</button><button class="op" id="b">🧩 Topics: ${S.cats.length} selected</button><button class="op" id="c">🎚️ Starting level: ${S.start+1}</button>`;
+ $.querySelector("#x").onclick=home;$.querySelector("#a").onclick=pickCountry;$.querySelector("#b").onclick=pickCats;$.querySelector("#c").onclick=pick}
+function pick(){
+ $.innerHTML=`<div class="end">${m("hi")}<h1>Where do you want to start?</h1><p class="hint">Pick your level. You can change it any time.</p></div>`+LV.map((v,i)=>`<button class="op lv" style="--c:${v.c}" data-i="${i}"><b>${v.e} Level ${i+1}: ${v.n}</b><small>${v.d}</small></button>`).join("");
+ $.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.start=i;save();i>0&&S.cats.includes("fin")?deck(SUM.slice(0,i),"Finance catch-up",home):home()})}
+function deck(list,tag,after){let k=0;const go=()=>{const [e,t,x]=list[k],last=k==list.length-1;
+ $.innerHTML=`<div class="top"><button class="chip" id="x" aria-label="Skip">✕</button><div class="pb"><i style="width:${(k+1)/list.length*100}%"></i></div><span class="chip">📋 ${tag}</span></div><p class="hint">${k+1}/${list.length}</p><div class="card lc"><div class="em">${e}</div><h2></h2><p></p></div><div class="pen">${m("hi")}<span>${last?"You're all caught up!":"A quick refresher so you don't miss out."}</span></div><button class="go" id="nx">${last?"Start my level 🚀":"Next"}</button>`;
+ $.querySelector("#x").onclick=after;$.querySelector("h2").textContent=t;$.querySelector(".lc p").textContent=x;
+ $.querySelector("#nx").onclick=()=>{if(last)after();else{k++;go()}}};go()}
+function home(){
+ if(!COUNTRIES.some(c=>c[0]==S.cn))return pickCountry();if(!S.cats.length)return pickCats();if(S.start==null)return pick();
+ const t=T();if(S.last&&S.last!==t&&S.last!==Y())S.streak=0;if(S.gd!==t){S.gd=t;S.gx=0}
+ const lv=Math.floor(S.xp/100)+1,pr=S.xp%100,gp=Math.min(1,S.gx/30);
+ const say=S.gx>=30?"Daily goal smashed! Keep going for bonus XP.":S.xp==0?"Hi, I'm Penny! Tap the glowing circle to start.":S.streak>1?`${S.streak}-day streak! Don't break it today.`:"Ready to level up your money brain?";
+ const cat=S.cats.includes(S.cat)?S.cat:S.cats[0];S.cat=cat;
+ const lvs=CL[cat].map(a=>a.filter(vis));
+ const tabs=S.cats.map(k=>{const c=CATS.find(x=>x[0]==k);return `<button class="chip tab ${k==cat?"on":""}" onclick="setCat('${k}')">${c[1]} ${c[2]}</button>`}).join("");
+ const ws=lvs.some(l=>l.length)?LV.map((v,a)=>{const ids=lvs[a];if(!ids.length)return "";const open=a<=S.start||lvs.slice(0,a).every(l=>l.every(id=>S.done[id]));
+ return `<section class="w" style="--c:${v.c}"><h2>${v.e} Level ${a+1}: ${v.n}<small>${v.d}</small></h2>${ids.map((id,b)=>{const st=S.done[id]||0,un=a<S.start||(open&&(b==0||S.done[ids[b-1]]));
+ return `<button class="nd ${un&&!st?"cur":""}" ${un?"":"disabled"} style="margin-left:calc(50% - 38px + ${[0,50,0,-50][b%4]}px)" onclick="play(${id})"><span>${un?(st?"★".repeat(st):"▶"):"🔒"}</span><small>${FL[id].n}</small></button>`}).join("")}</section>`}).join(""):`<div class="card" style="margin-top:20px;text-align:center;font-size:18px">🚧 <b>Coming soon</b><br>We're writing these lessons now.</div>`;
+ $.innerHTML=`<div class="top"><button class="chip" onclick="settings()" aria-label="Settings">⚙️</button><span class="chip">🔥 ${S.streak}</span><span class="chip">🪙 ${S.coins}</span><button class="chip" onclick="tg()" aria-label="Toggle sound">${S.mute?"🔇":"🔊"}</button></div>
+ <div class="card hero">${m("happy")}<div><b>Level ${lv}</b><div class="xb"><i style="width:${pr}%"></i></div><small>${pr}/100 XP to next level</small></div><div class="ring"><svg viewBox="0 0 60 60"><circle class="r0" cx="30" cy="30" r="26"/><circle class="r1" cx="30" cy="30" r="26" stroke-dasharray="163.4" stroke-dashoffset="${163.4*(1-gp)}" transform="rotate(-90 30 30)"/></svg><small>${S.gx}/30 XP</small></div></div>
+ <p class="say">${say}</p><div class="tabs">${tabs}</div>${ws}`}
+function play(id){
+ const L=FL[id],Q=L.q;let i=0,h=3,c=0,cb=0,g=0;
+ const q$=s=>$.querySelector(s);
+ const show=()=>{if(i>=Q.length)return fin();const q=Q[i],mt=q[0]=="m";
+  $.innerHTML=`<div class="top"><button class="chip" id="x" aria-label="Quit">✕</button><div class="pb"><i style="width:${i/Q.length*100}%"></i></div><span class="chip" id="hp">❤️ ${h}</span></div><div class="qa"><p class="hint">${L.n} · ${mt?"Match the pairs":"Pick the answer"}</p>${mt?"":"<h2></h2>"}<div id="ops"></div></div><div id="fb"></div>`;
+  q$("#x").onclick=home;if(!mt)q$("h2").textContent=q[0];mt?matchUI(q):mcUI(q)};
+ const res=(ok,exp,pre)=>{if(ok){c++;cb++;g+=10+(cb>=3?5:0);snd(1)}else{if(!pre)h--;cb=0;snd(0)}
+  q$("#hp").textContent="❤️ "+h;const f=q$("#fb");f.className="fb "+(ok?"g":"b");
+  f.innerHTML=`${m(ok?"happy":"sad")}<div><b></b><p></p></div><button class="go">Continue</button>`;
+  f.querySelector("b").textContent=ok?(cb>=3?"🔥 Combo x"+cb+"!":["Nice!","Correct!","Nailed it!"][i%3]):"Not quite";f.querySelector("p").textContent=exp;
+  f.querySelector(".go").onclick=()=>{if(h<=0)return fail();i++;show()}};
+ const mcUI=q=>{const o=q$("#ops");shuf(q[1].map((t,j)=>[t,j])).forEach(([t,j])=>{const b=document.createElement("button");b.className="op";b.textContent=t;b.onclick=()=>{o.querySelectorAll("button").forEach(x=>x.disabled=true);const ok=j==q[2];b.classList.add(ok?"ok":"bad");if(!ok)[...o.children].find(x=>x.textContent==q[1][q[2]]).classList.add("ok");res(ok,q[3])};o.append(b)})};
+ const matchUI=q=>{const P=q[1],o=q$("#ops");let sel=null,dn=0,mist=false;o.className="mt";
+  const col=(side)=>{const d=document.createElement("div");shuf(P.map((p,k)=>[p[side],k])).forEach(([t,k])=>{const b=document.createElement("button");b.className="op";b.textContent=t;b.dataset.k=k;b.onclick=()=>pick(b,side);d.append(b)});o.append(d)};
+  const pick=(b,side)=>{if(b.classList.contains("ok"))return;
+   if(side==0){o.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));sel=b;b.classList.add("sel");return}
+   if(!sel)return;
+   if(sel.dataset.k==b.dataset.k){sel.classList.replace("sel","ok");b.classList.add("ok");sel=null;snd(1);
+    if(++dn==P.length){o.querySelectorAll("button").forEach(x=>x.disabled=true);res(!mist,mist?"Finished, with a few slips.":"All pairs matched!",true)}}
+   else{mist=true;h--;cb=0;snd(0);q$("#hp").textContent="❤️ "+h;const a=sel;a.classList.remove("sel");a.classList.add("shake");b.classList.add("shake");setTimeout(()=>{a.classList.remove("shake");b.classList.remove("shake")},400);sel=null;
+    if(h<=0){o.querySelectorAll("button").forEach(x=>x.disabled=true);res(false,"Out of hearts.",true)}}};
+  col(0);col(1)};
+ const fin=()=>{const st=h>=3?3:h==2?2:1,lv0=Math.floor(S.xp/100),bonus=st*5;if(c==Q.length)g+=10;
+  S.xp+=g;S.coins+=bonus;S.gx+=g;const li=CL[S.cat].findIndex(a=>a.includes(id)),vl=CL[S.cat][li].filter(vis),was=vl.every(i=>S.done[i]);S.done[id]=Math.max(S.done[id]||0,st);const cleared=!was&&vl.every(i=>S.done[i]);bump();save();confetti();snd(2);
+  $.innerHTML=`<div class="end">${m("happy")}<h1>Lesson complete!</h1><div class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="stats"><div class="card">⚡<b>+${g}</b>XP</div><div class="card">🪙<b>+${bonus}</b>coins</div><div class="card">🎯<b>${c}/${Q.length}</b>correct</div></div>${Math.floor(S.xp/100)>lv0?`<div class="lvl">🎉 Level up! You're now level ${Math.floor(S.xp/100)+1}</div>`:""}${cleared?`<div class="lvl">🏆 Level ${li+1}: ${LV[li].n} cleared!</div>`:""}<button class="go" id="ct">Continue</button></div>`;
+  q$("#ct").onclick=home};
+ const fail=()=>{$.innerHTML=`<div class="end">${m("sad")}<h1>Out of hearts</h1><p>Mistakes are how it sticks. Try the lesson again.</p><button class="go" id="re">Try again</button><button class="chip" id="bk" style="margin-top:14px">Back to map</button></div>`;q$("#re").onclick=()=>play(id);q$("#bk").onclick=home};
+
+ const lessons=N[id];let k=0;
+ const learn=()=>{const [e,t,x]=lessons[k],last=k==lessons.length-1,done=S.done[id];
+  $.innerHTML=`<div class="top"><button class="chip" id="x" aria-label="Quit">✕</button><div class="pb"><i style="width:${(k+1)/lessons.length*100}%"></i></div>${done?'<button class="chip" id="sk">Skip</button>':'<span class="chip">📖 Learn</span>'}</div><p class="hint">${L.n} · ${k+1}/${lessons.length}</p><div class="card lc"><div class="em">${e}</div><h2></h2><p></p></div><div class="pen">${m("hi")}<span>${last?"Got it? Let's test it!":"Tap next when you're ready."}</span></div><button class="go" id="nx">${last?"Start quiz ⚡":"Next"}</button>`;
+  q$("#x").onclick=home;q$("h2").textContent=t;q$(".lc p").textContent=x;
+  if(done)q$("#sk").onclick=show;
+  q$("#nx").onclick=()=>{if(last)show();else{k++;learn()}}};
+ learn()}
+home();
+</script></body></html>
